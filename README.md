@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="CloudflareOne.Fluent/Assets/AppMark.png" alt="Cloudfluent One icon" width="112" height="112">
-</p>
+<img alt="644070696-79b3c6d8-631a-49d8-ac13-86676dbc432993" src="https://github.com/user-attachments/assets/d589410c-a0e5-4cb7-a6cf-b9d08db8c29e" />
 
 <div align="center">
   <h1 align="center">
