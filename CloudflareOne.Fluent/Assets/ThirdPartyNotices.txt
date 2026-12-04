@@ -1,0 +1,174 @@
+Third-party dependency notices
+Package versions and license information from restored NuGet metadata.
+
+CommunityToolkit.Common/8.2.1
+License: MIT
+https://licenses.nuget.org/MIT
+
+CommunityToolkit.Mvvm/8.4.2
+License: MIT
+https://licenses.nuget.org/MIT
+
+CommunityToolkit.WinUI.Controls.SettingsControls/8.2.251219
+License: MIT
+https://licenses.nuget.org/MIT
+
+CommunityToolkit.WinUI.Extensions/8.2.251219
+License: MIT
+https://licenses.nuget.org/MIT
+
+CommunityToolkit.WinUI.Helpers/8.2.251219
+License: MIT
+https://licenses.nuget.org/MIT
+
+CommunityToolkit.WinUI.Triggers/8.2.251219
+License: MIT
+https://licenses.nuget.org/MIT
+
+H.GeneratedIcons.System.Drawing/2.4.1
+License: MIT
+https://licenses.nuget.org/MIT
+
+H.NotifyIcon.WinUI/2.4.1
+License: MIT
+https://licenses.nuget.org/MIT
+
+H.NotifyIcon/2.4.1
+License: MIT
+https://licenses.nuget.org/MIT
+
+HarfBuzzSharp.NativeAssets.Win32/8.3.1.1
+License: MIT
+https://licenses.nuget.org/MIT
+
+HarfBuzzSharp/8.3.1.1
+License: MIT
+https://licenses.nuget.org/MIT
+
+LiveChartsCore.SkiaSharpView.WinUI/2.0.5
+License: MIT
+https://licenses.nuget.org/MIT
+
+LiveChartsCore.SkiaSharpView/2.0.5
+License: MIT
+https://licenses.nuget.org/MIT
+
+LiveChartsCore/2.0.5
+License: MIT
+https://licenses.nuget.org/MIT
+
+Microsoft.DotNet.ILCompiler/10.0.15
+License: MIT
+https://licenses.nuget.org/MIT
+
+Microsoft.NET.ILLink.Tasks/10.0.15
+License: MIT
+https://licenses.nuget.org/MIT
+
+Microsoft.Web.WebView2/1.0.3719.77
+License: LICENSE.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.Win32.SystemEvents/10.0.0
+License: MIT
+https://licenses.nuget.org/MIT
+
+Microsoft.Windows.AI.MachineLearning/2.5.96
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.Windows.SDK.BuildTools.MSIX/1.7.251221100
+License: sdk_license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer/0.8.0
+License: MIT
+https://licenses.nuget.org/MIT
+
+Microsoft.Windows.SDK.BuildTools/10.0.28000.2957
+License: See package metadata
+https://aka.ms/WinSDKLicenseURL
+
+Microsoft.Windows.SDK.CPP.arm64/10.0.28000.2957
+License: See package metadata
+https://aka.ms/WinSDKLicenseURL
+
+Microsoft.Windows.SDK.CPP/10.0.28000.2957
+License: See package metadata
+https://aka.ms/WinSDKLicenseURL
+
+Microsoft.WindowsAppSDK.AI/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.Base/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.DWrite/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.Foundation/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.InteractiveExperiences/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.ML/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.Runtime/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.Search/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.Widgets/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK.WinUI/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+Microsoft.WindowsAppSDK/2.7.0
+License: license.txt
+https://aka.ms/deprecateLicenseUrl
+
+runtime.win-arm64.Microsoft.DotNet.ILCompiler/10.0.15
+License: MIT
+https://licenses.nuget.org/MIT
+
+SkiaSharp.HarfBuzz/3.119.0
+License: MIT
+https://licenses.nuget.org/MIT
+
+SkiaSharp.NativeAssets.Win32/3.119.4
+License: MIT
+https://licenses.nuget.org/MIT
+
+SkiaSharp.NativeAssets.WinUI/3.119.4
+License: MIT
+https://licenses.nuget.org/MIT
+
+SkiaSharp.Views.WinUI/3.119.4
+License: MIT
+https://licenses.nuget.org/MIT
+
+SkiaSharp/3.119.4
+License: MIT
+https://licenses.nuget.org/MIT
+
+System.Drawing.Common/10.0.0
+License: MIT
+https://licenses.nuget.org/MIT
+
+System.Numerics.Tensors/9.0.0
+License: MIT
+https://licenses.nuget.org/MIT

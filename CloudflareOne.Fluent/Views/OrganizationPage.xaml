@@ -1,0 +1,34 @@
+<Page x:Class="CloudflareOne_Fluent.Views.OrganizationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls" xmlns:local="using:CloudflareOne_Fluent.Controls" xmlns:ui="using:CloudflareOne_Fluent">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="36,24,36,0" MaxWidth="1064"><local:SettingsBreadcrumb ParentPage="Profile" CurrentPage="Organization"/></StackPanel>
+        <ScrollViewer Grid.Row="1" HorizontalContentAlignment="Stretch" AutomationProperties.AutomationId="OrganizationScroll">
+            <Grid><Grid Style="{StaticResource PageContentGridStyle}"><StackPanel Spacing="4">
+                <TextBlock Text="Organization" Style="{StaticResource SettingsSectionHeaderStyle}"/>
+                <controls:SettingsCard Header="Active account" Description="{x:Bind ViewModel.OrganizationName, Mode=OneWay}"/>
+                <TextBlock Text="Cloudflare controls availability through your organization policy. Join a team from Profile to use these controls." TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,8"/>
+                <ContentControl HorizontalContentAlignment="Stretch" IsEnabled="{x:Bind ViewModel.CanUseOrganizationFeatures, Mode=OneWay}"><StackPanel Spacing="4">
+                    <controls:SettingsCard Header="Device policy" Description="Read effective settings and their policy sources"><Button Content="View" Tag="policy" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadPolicy"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Accessible targets" Description="Read up to 250 targets available to the current user"><Button Content="View" Tag="targets" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadTargets" /></controls:SettingsCard>
+                    <controls:SettingsCard Header="Virtual networks" Description="Read the available networks and select where private traffic routes"><Button Content="Choose" Click="VirtualNetwork_Click" AutomationProperties.AutomationId="ChooseVnet"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Temporarily disconnect" Description="Enter a seven-digit override code supplied by your administrator"><Button Content="Enter code" Click="Override_Click" AutomationProperties.AutomationId="AdminOverride"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Administrator override status"><Button Content="View" Tag="override" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadOverride"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Local network resources" Description="Temporarily access printers and storage when policy allows"><Button Content="Manage" Click="LocalNetwork_Click" AutomationProperties.AutomationId="ManageLocalNetwork"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Local network access status"><Button Content="View" Tag="local-network" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadLocalNetwork"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Global Acceleration" Description="Read current endpoints and acceleration status"><Button Content="View" Tag="acceleration" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadAcceleration"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Endpoint selection" Description="Automatic, nearest ingress, or Global Acceleration"><Button Content="Choose" Click="Acceleration_Click" AutomationProperties.AutomationId="ChooseAcceleration"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Custom endpoint" Description="Override or reset an API or tunnel endpoint when policy permits"><Button Content="Edit" Click="Endpoint_Click" AutomationProperties.AutomationId="EditEndpoint"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Application experience tests" Description="Read the latest uploaded DEX results"><Button Content="View" Tag="dex" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadDex"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Device posture" Description="Read the latest posture information"><Button Content="View" Tag="posture" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadPosture"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Organization support" Description="Open the support destination supplied by your organization"><Button Content="Open" Click="Support_Click" AutomationProperties.AutomationId="OpenOrgSupport"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Uninstall protection" Description="Read the protection state"><Button Content="View" Tag="protection" Click="ReadFeature_Click" AutomationProperties.AutomationId="ReadProtection"/></controls:SettingsCard>
+                    <controls:SettingsCard Header="Authorize protected operation" Description="Enter a device uninstall code from your administrator"><Button Content="Enter code" Click="UninstallCode_Click" AutomationProperties.AutomationId="AuthorizeUninstall"/></controls:SettingsCard>
+                </StackPanel></ContentControl>
+                <TextBlock Text="Details" Style="{StaticResource SettingsSectionHeaderStyle}"/>
+                <controls:SettingsCard ContentAlignment="Vertical"><TextBlock Text="{x:Bind ViewModel.FeatureResults, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" AutomationProperties.AutomationId="OrganizationDetails"/></controls:SettingsCard>
+            </StackPanel></Grid></Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

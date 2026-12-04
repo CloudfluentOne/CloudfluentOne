@@ -1,0 +1,25 @@
+<UserControl x:Class="CloudflareOne_Fluent.Controls.StatusBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:CloudflareOne_Fluent">
+    <Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
+            Visibility="{x:Bind ui:MainPage.BoolToVisibility(IsConnected), Mode=OneWay}">
+            <TextBlock Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}"
+                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                AutomationProperties.AccessibilityView="Raw" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
+            Visibility="{x:Bind ui:MainPage.BoolToVisibility(IsTransitioning), Mode=OneWay}">
+            <TextBlock Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}"
+                Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                AutomationProperties.AccessibilityView="Raw" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
+            Visibility="{x:Bind ui:MainPage.IsOfflineBadgeVisibility(IsConnected, IsTransitioning), Mode=OneWay}">
+            <TextBlock Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}"
+                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                AutomationProperties.AccessibilityView="Raw" />
+        </StackPanel>
+    </Grid>
+</UserControl>

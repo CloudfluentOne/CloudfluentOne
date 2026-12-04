@@ -1,0 +1,48 @@
+<Window x:Class="CloudflareOne_Fluent.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tb="using:H.NotifyIcon" xmlns:ui="using:CloudflareOne_Fluent" Title="Cloudfluent One">
+    <Window.SystemBackdrop><MicaBackdrop /></Window.SystemBackdrop>
+    <Grid x:Name="Root" PointerPressed="Root_PointerPressed" KeyboardAcceleratorPlacementMode="Hidden">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="Left" Modifiers="Menu" Invoked="BackAccelerator_Invoked" />
+        </Grid.KeyboardAccelerators>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <TitleBar x:Name="AppTitleBar" Title="Cloudfluent One"
+            IsBackButtonVisible="False" BackRequested="AppTitleBar_BackRequested"
+            IsPaneToggleButtonVisible="True" PaneToggleRequested="AppTitleBar_PaneToggleRequested">
+            <TitleBar.IconSource><BitmapIconSource UriSource="ms-appx:///Assets/AppMarkSmall.png" ShowAsMonochrome="False" /></TitleBar.IconSource>
+        </TitleBar>
+        <Frame x:Name="RootFrame" Grid.Row="1" />
+        <tb:TaskbarIcon x:Name="TrayIcon" IconSource="ms-appx:///Assets/TrayIconConnecting.ico"
+            ToolTipText="{x:Bind ViewModel.TrayTooltip, Mode=OneWay}"
+            ContextMenuMode="PopupMenu" NoLeftClickDelay="True"
+            LeftClickCommand="{x:Bind ToggleTrayFlyoutCommand}" DoubleClickCommand="{x:Bind ShowWindowCommand}"
+            RightClickCommand="{x:Bind DismissTrayFlyoutCommand}">
+            <tb:TaskbarIcon.ContextFlyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Text="{x:Bind ViewModel.ConnectionAction, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleConnectionCommand}" />
+                    <MenuFlyoutSubItem Text="Mode" IsEnabled="{x:Bind ViewModel.CanChangeMode, Mode=OneWay}">
+                        <ToggleMenuFlyoutItem Text="WARP + DNS over HTTPS" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="warp+doh"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'warp+doh'), Mode=OneWay}" />
+                        <ToggleMenuFlyoutItem Text="DNS only - HTTPS" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="doh"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'doh'), Mode=OneWay}" />
+                        <ToggleMenuFlyoutItem Text="DNS only - TLS" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="dot"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'dot'), Mode=OneWay}" />
+                        <ToggleMenuFlyoutItem Text="Local SOCKS5 proxy" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="proxy"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'proxy'), Mode=OneWay}" />
+                        <ToggleMenuFlyoutItem Text="WARP + standard DNS" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="warp"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'warp'), Mode=OneWay}" />
+                        <ToggleMenuFlyoutItem Text="WARP + DNS over TLS" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="warp+dot"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'warp+dot'), Mode=OneWay}" />
+                        <ToggleMenuFlyoutItem Text="Traffic only" Command="{x:Bind ViewModel.SelectModeCommand}" CommandParameter="tunnel_only"
+                            IsChecked="{x:Bind ui:MainPage.ModeMatches(ViewModel.SelectedMode, 'tunnel_only'), Mode=OneWay}" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Open app" Command="{x:Bind ShowWindowCommand}" />
+                    <MenuFlyoutItem Text="Quit" Command="{x:Bind QuitCommand}" />
+                </MenuFlyout>
+            </tb:TaskbarIcon.ContextFlyout>
+        </tb:TaskbarIcon>
+    </Grid>
+</Window>

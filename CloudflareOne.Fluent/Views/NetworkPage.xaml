@@ -1,0 +1,77 @@
+<Page x:Class="CloudflareOne_Fluent.Views.NetworkPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:localControls="using:CloudflareOne_Fluent.Controls" xmlns:ui="using:CloudflareOne_Fluent">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <TextBlock x:Name="PageHeader" Text="Connectivity" Style="{StaticResource PageHeaderStyle}" />
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch">
+            <Grid>
+            <Grid x:Name="PageContent" Style="{StaticResource PageContentGridStyle}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" MaxWidth="1064" /></Grid.ColumnDefinitions>
+                <StackPanel Spacing="4">
+                    <controls:SettingsCard Header="Network sign-in required" Description="Temporarily disconnect WARP and open the browser login page"
+                        Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.HasCaptivePortal), Mode=OneWay}">
+                        <Button Content="Sign in" Command="{x:Bind ViewModel.CaptivePortalSignInCommand}" AutomationProperties.AutomationId="CaptivePortalSignIn" />
+                    </controls:SettingsCard>
+                    <TextBlock Text="DNS connection" Style="{StaticResource SettingsSectionHeaderStyle}" />
+                    <controls:SettingsCard Header="DNS protocol" Description="{x:Bind ViewModel.ConfiguredDnsSummary, Mode=OneWay}">
+                        <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE774;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
+                        <TextBlock Text="{x:Bind ViewModel.LiveDnsProtocol, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.AutomationId="DnsProtocol" />
+                    </controls:SettingsCard>
+                    <TextBlock Text="Tunnel connection" Style="{StaticResource SettingsSectionHeaderStyle}" />
+                    <controls:SettingsCard Header="Connection status" Description="{x:Bind ViewModel.StatusDescription, Mode=OneWay}">
+                        <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEA18;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
+                        <localControls:StatusBadge Status="{x:Bind ViewModel.Status, Mode=OneWay}"
+                            IsConnected="{x:Bind ViewModel.IsConnected, Mode=OneWay}"
+                            IsTransitioning="{x:Bind ViewModel.IsTransitioning, Mode=OneWay}"
+                            AutomationProperties.Name="{x:Bind ViewModel.Status, Mode=OneWay}"
+                            AutomationProperties.AutomationId="TunnelStatus" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="WARP tunnel protocol" Description="{x:Bind ViewModel.ConfiguredTunnelSummary, Mode=OneWay}">
+                        <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="Link" /></controls:SettingsCard.HeaderIcon>
+                        <TextBlock Text="{x:Bind ViewModel.LiveTunnelProtocol, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.AutomationId="TunnelProtocol" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Cloudflare data center">
+                        <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE774;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
+                        <TextBlock Text="{x:Bind ViewModel.DataCenter, Mode=OneWay}" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="TunnelDataCenter" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Tunnel IPv4">
+                        <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="Link" /></controls:SettingsCard.HeaderIcon>
+                        <TextBlock Text="{x:Bind ViewModel.TunnelIPv4, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="TunnelIPv4" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Tunnel IPv6">
+                        <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="Link" /></controls:SettingsCard.HeaderIcon>
+                        <TextBlock Text="{x:Bind ViewModel.TunnelIPv6, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="TunnelIPv6" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Virtual network" Description="Switch between networks allowed by your organization"
+                        Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsOrganization), Mode=OneWay}">
+                        <Button Content="Choose" Click="VirtualNetwork_Click" IsEnabled="{x:Bind ViewModel.CanUseOrganizationFeatures, Mode=OneWay}" AutomationProperties.AutomationId="QuickVirtualNetwork" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Accessible targets" Description="View targets available to your Zero Trust user"
+                        Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsOrganization), Mode=OneWay}">
+                        <Button Content="View" Click="Targets_Click" IsEnabled="{x:Bind ViewModel.CanUseOrganizationFeatures, Mode=OneWay}" AutomationProperties.AutomationId="QuickTargets" />
+                    </controls:SettingsCard>
+                    <TextBlock Text="Security &amp; configuration" Style="{StaticResource SettingsSectionHeaderStyle}" />
+                    <controls:SettingsCard Header="Encryption keys" Description="Generate a new tunnel key-pair while keeping your registration">
+                        <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE8D7;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
+                        <Button Content="Reset keys" Click="ResetKeys_Click" IsEnabled="{x:Bind ViewModel.CanConfigure, Mode=OneWay}"
+                            AutomationProperties.Name="Reset encryption keys" AutomationProperties.AutomationId="ResetKeys" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Connection settings" Description="Mode, protocol, proxy, trusted networks, and split tunneling" IsClickEnabled="True" Click="ConnectionSettings_Click"
+                        AutomationProperties.Name="Open connection settings" AutomationProperties.AutomationId="ConnectionSettings">
+                        <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="Setting" /></controls:SettingsCard.HeaderIcon>
+                    </controls:SettingsCard>
+                </StackPanel>
+            </Grid>
+            </Grid>
+        </ScrollViewer>
+        <VisualStateManager.VisualStateGroups><VisualStateGroup>
+            <VisualState x:Name="Wide"><VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="641" /></VisualState.StateTriggers></VisualState>
+            <VisualState x:Name="Narrow"><VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="0" /></VisualState.StateTriggers><VisualState.Setters>
+                <Setter Target="PageHeader.Margin" Value="16,12,16,0" /><Setter Target="PageContent.Padding" Value="16,0,16,16" />
+            </VisualState.Setters></VisualState>
+        </VisualStateGroup></VisualStateManager.VisualStateGroups>
+    </Grid>
+</Page>

@@ -1,0 +1,52 @@
+<Page x:Class="CloudflareOne_Fluent.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls" xmlns:core="using:CloudflareOne.Core" xmlns:ui="using:CloudflareOne_Fluent">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <TextBlock Text="Profile" Style="{StaticResource PageHeaderStyle}"/>
+        <ScrollViewer Grid.Row="1" HorizontalContentAlignment="Stretch" HorizontalScrollBarVisibility="Disabled" AutomationProperties.AutomationId="ProfileScroll">
+            <Grid><Grid Style="{StaticResource PageContentGridStyle}"><StackPanel Spacing="4">
+                <TextBlock Text="Account information" Style="{StaticResource SettingsSectionHeaderStyle}"/>
+                <TextBlock Text="{x:Bind ViewModel.ProfileStatus, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,8" />
+                <controls:SettingsCard Header="Account type"><TextBlock Text="{x:Bind ViewModel.AccountType, Mode=OneWay}" AutomationProperties.AutomationId="AccountType"/></controls:SettingsCard>
+                <controls:SettingsCard Header="License key" Description="{x:Bind ViewModel.MaskedLicense, Mode=OneWay}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsPersonalProfile), Mode=OneWay}">
+                    <Button Content="View key" Click="ViewLicense_Click" IsEnabled="{x:Bind ViewModel.HasLicense, Mode=OneWay}" AutomationProperties.AutomationId="ViewLicense" />
+                </controls:SettingsCard>
+                <Grid Margin="0,24,0,8" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsPersonalProfile), Mode=OneWay}">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="Devices using your license" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+                    <Button Grid.Column="1" Click="ReadDevices_Click" Style="{StaticResource SubtleButtonStyle}" IsEnabled="{x:Bind ViewModel.CanUsePersonalFeatures, Mode=OneWay}" AutomationProperties.Name="Refresh linked devices" AutomationProperties.AutomationId="ReadDevices"><SymbolIcon Symbol="Refresh"/></Button>
+                </Grid>
+                <ItemsControl ItemsSource="{x:Bind ViewModel.AccountDevices, Mode=OneWay}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsPersonalProfile), Mode=OneWay}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="core:AccountDevice">
+                    <controls:SettingsCard Header="{x:Bind Name, Mode=OneTime}" Description="{x:Bind OperatingSystem, Mode=OneTime}"/>
+                </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <TextBlock Text="Device information" Style="{StaticResource SettingsSectionHeaderStyle}"/>
+                <controls:SettingsCard Header="Device ID"><TextBlock Text="{x:Bind ViewModel.DeviceId, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" AutomationProperties.AutomationId="DeviceId"/></controls:SettingsCard>
+                <controls:SettingsCard Header="Registration ID"><TextBlock Text="{x:Bind ViewModel.RegistrationId, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" AutomationProperties.AutomationId="RegistrationId"/></controls:SettingsCard>
+                <TextBlock Text="Set up WARP" Style="{StaticResource SettingsSectionHeaderStyle}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.ProfileNeedsSetup), Mode=OneWay}"/>
+                <controls:SettingsCard Header="Set up personal WARP" Description="Review Cloudflare's terms and create a registration" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.ProfileNeedsSetup), Mode=OneWay}">
+                    <Button Content="Set up" Click="RegisterPersonal_Click" IsEnabled="{x:Bind ui:MainPage.IsNotBusy(ViewModel.HasRegistration), Mode=OneWay}" AutomationProperties.AutomationId="RegisterPersonal"/>
+                </controls:SettingsCard>
+                <TextBlock Text="Cloudflare One" Style="{StaticResource SettingsSectionHeaderStyle}"/>
+                <controls:SettingsCard Header="Connect to a Cloudflare One team" Description="Sign in to your organization to access its protected resources" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.ShowTeamLogin), Mode=OneWay}">
+                    <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="People"/></controls:SettingsCard.HeaderIcon>
+                    <Button Content="Login" Click="JoinTeam_Click" AutomationProperties.AutomationId="JoinTeam"/>
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="Finish enrollment" Description="Complete the sign-in in your browser. Use the callback only if sign-in could not finish." Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.EnrollmentPending), Mode=OneWay}">
+                    <Button Content="Complete" Click="CompleteEnrollment_Click" AutomationProperties.AutomationId="CompleteEnrollment"/>
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="Organization session" Description="{x:Bind ViewModel.OrganizationName, Mode=OneWay}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsOrganization), Mode=OneWay}">
+                    <Button Content="Reauthenticate" Click="Reauthenticate_Click" IsEnabled="{x:Bind ViewModel.CanUseOrganizationFeatures, Mode=OneWay}" AutomationProperties.AutomationId="Reauthenticate"/>
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="Organization controls" Description="Virtual networks, policies, overrides, and account diagnostics" IsClickEnabled="True" Click="Organization_Click" AutomationProperties.AutomationId="OrganizationControls" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.IsOrganization), Mode=OneWay}"/>
+                <controls:SettingsExpander Header="Advanced account settings" Description="Remove this device's registration" Margin="0,24,0,0" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.HasRegistration), Mode=OneWay}" AutomationProperties.AutomationId="AdvancedAccount">
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard Header="Remove registration" Description="Leave this account and remove its registration from this device">
+                            <Button Content="Remove" Click="RemoveRegistration_Click" IsEnabled="{x:Bind ViewModel.HasRegistration, Mode=OneWay}" AutomationProperties.AutomationId="RemoveRegistration"/>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+            </StackPanel></Grid></Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

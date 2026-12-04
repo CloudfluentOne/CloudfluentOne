@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Community Toolkit MVVM",
+    "author": "Microsoft",
+    "version": "8.4.2",
+    "url": "https://github.com/CommunityToolkit/dotnet"
+  },
+  {
+    "name": "Community Toolkit Settings Controls",
+    "author": "Microsoft Toolkit",
+    "version": "8.2.251219",
+    "url": "https://github.com/CommunityToolkit/Windows"
+  },
+  {
+    "name": "H.NotifyIcon",
+    "author": "HavenDV",
+    "version": "2.4.1",
+    "url": "https://github.com/HavenDV/H.NotifyIcon"
+  },
+  {
+    "name": "Windows App SDK",
+    "author": "Microsoft",
+    "version": "2.7.0",
+    "url": "https://github.com/microsoft/WindowsAppSDK"
+  }
+]

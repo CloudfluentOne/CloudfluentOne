@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "CloudflareOne.Fluent (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "CloudflareOne.Fluent (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

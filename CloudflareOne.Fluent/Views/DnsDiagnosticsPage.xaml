@@ -1,0 +1,53 @@
+<Page x:Class="CloudflareOne_Fluent.Views.DnsDiagnosticsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls" xmlns:ui="using:CloudflareOne_Fluent"
+    xmlns:localControls="using:CloudflareOne_Fluent.Controls">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <StackPanel x:Name="PageHeader" Margin="36,24,36,16" MaxWidth="1064">
+            <localControls:SettingsBreadcrumb ParentPage="Diagnostics" CurrentPage="DNS diagnostics" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
+            <Grid Style="{StaticResource PageContentGridStyle}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" MaxWidth="1064" /></Grid.ColumnDefinitions>
+                <StackPanel Spacing="12">
+                    <controls:SettingsExpander x:Name="DnsStatsExpander" Header="DNS statistics" Description="Current DNS proxy measurements and default fallback resolvers" IsExpanded="True" AutomationProperties.AutomationId="DnsStatsExpander">
+                        <Button Content="Refresh" Click="Refresh_Click" IsEnabled="{x:Bind ViewModel.CanUseService, Mode=OneWay}" AutomationProperties.AutomationId="RefreshDnsStats" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                <TextBlock Text="{x:Bind ViewModel.DnsStats, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" AutomationProperties.AutomationId="DnsStatsDetails" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard Header="Default fallback resolvers" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                <TextBlock Text="{x:Bind ViewModel.DnsFallbackDetails, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" AutomationProperties.AutomationId="DnsFallbackResolvers" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+                    <controls:SettingsCard Header="Live DNS query log" Description="{x:Bind ViewModel.DnsLogStatus, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Start" Click="Start_Click" IsEnabled="{x:Bind ViewModel.CanUseService, Mode=OneWay}"
+                                Visibility="{x:Bind ui:MainPage.InvertBoolToVisibility(ViewModel.DnsLogging), Mode=OneWay}" AutomationProperties.AutomationId="StartDnsLog" />
+                            <Button Content="Stop" Click="Stop_Click" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.DnsLogging), Mode=OneWay}" AutomationProperties.AutomationId="StopDnsLog" />
+                            <Button Content="Clear" Click="Clear_Click" AutomationProperties.AutomationId="ClearDnsLog" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+                    <TextBlock Text="Start enables Cloudflare's local DNS logging. Queried domains can reveal browsing activity. This app keeps only the latest 200 new records in memory; Cloudflare manages its own log file. Stop disables DNS logging."
+                        Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    <Grid MinHeight="240" MaxHeight="480" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="{ThemeResource OverlayCornerRadius}">
+                        <ListView ItemsSource="{x:Bind ViewModel.DnsQueries, Mode=OneWay}" SelectionMode="Single" AutomationProperties.Name="Live DNS queries" AutomationProperties.AutomationId="DnsQueryList">
+                            <ListView.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{x:Bind Mode=OneTime}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Margin="4" /></DataTemplate></ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock Text="No new DNS queries. Start logging and use an app that resolves hostnames through WARP."
+                            Visibility="{x:Bind ui:MainPage.EmptyVisibility(ViewModel.DnsQueries.Count), Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" TextWrapping="Wrap" TextAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsHitTestVisible="False" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <VisualStateManager.VisualStateGroups><VisualStateGroup>
+            <VisualState x:Name="Wide"><VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="641" /></VisualState.StateTriggers></VisualState>
+            <VisualState x:Name="Narrow"><VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="0" /></VisualState.StateTriggers><VisualState.Setters>
+                <Setter Target="PageHeader.Margin" Value="16,12,16,16" />
+            </VisualState.Setters></VisualState>
+        </VisualStateGroup></VisualStateManager.VisualStateGroups>
+    </Grid>
+</Page>

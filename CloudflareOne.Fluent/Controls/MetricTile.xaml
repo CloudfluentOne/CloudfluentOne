@@ -1,0 +1,39 @@
+<UserControl x:Class="CloudflareOne_Fluent.Controls.MetricTile"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CloudflareOne_Fluent.Controls"
+    xmlns:ui="using:CloudflareOne_Fluent">
+    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1" CornerRadius="{ThemeResource OverlayCornerRadius}" Padding="16">
+        <Grid RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Text="{x:Bind Label, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource BodyTextBlockStyle}" />
+                <Grid Width="8" Height="8" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw"
+                    Visibility="{x:Bind ui:MainPage.BoolToVisibility(ShowDot), Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind controls:MetricTile.ToneDescription(Tone), Mode=OneWay}">
+                    <Ellipse Fill="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind controls:MetricTile.ToneMatch(Tone, 0), Mode=OneWay}" />
+                    <Ellipse Fill="{ThemeResource SystemFillColorSuccessBrush}" Visibility="{x:Bind controls:MetricTile.ToneMatch(Tone, 1), Mode=OneWay}" />
+                    <Ellipse Fill="{ThemeResource SystemFillColorCautionBrush}" Visibility="{x:Bind controls:MetricTile.ToneMatch(Tone, 2), Mode=OneWay}" />
+                    <Ellipse Fill="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind controls:MetricTile.ToneMatch(Tone, 3), Mode=OneWay}" />
+                </Grid>
+            </StackPanel>
+            <TextBlock Grid.Row="1" Text="{x:Bind Value, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}"
+                AutomationProperties.Name="{x:Bind controls:MetricTile.AccessibleName(Label, Value, Tone, ShowDot), Mode=OneWay}" />
+            <Border x:Name="HistoryHost" Grid.Row="2" Margin="0,4,0,0"
+                BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}" BorderThickness="1"
+                Visibility="Collapsed" SizeChanged="HistoryHost_SizeChanged" AutomationProperties.AccessibilityView="Content">
+                <Canvas x:Name="HistoryCanvas" Height="86" SizeChanged="HistoryCanvas_SizeChanged">
+                    <Path x:Name="HistoryArea" />
+                    <Path x:Name="HistoryLine" StrokeThickness="1.5" StrokeLineJoin="Round" />
+                </Canvas>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
