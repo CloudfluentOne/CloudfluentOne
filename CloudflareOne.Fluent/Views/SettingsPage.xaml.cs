@@ -14,6 +14,7 @@ public sealed partial class SettingsPage : Page
     private async void CheckAppUpdates_Click(object sender, RoutedEventArgs args) => await ViewModel.CheckAppUpdatesAsync(manual: true);
     private bool _loaded;
     private readonly DispatcherTimer _maintenanceFeedbackTimer = new() { Interval = TimeSpan.FromSeconds(5) };
+    private readonly DispatcherTimer _appUpdateFeedbackTimer = new() { Interval = TimeSpan.FromSeconds(5) };
     private string? _pendingSection;
     public MainPageViewModel ViewModel => App.ViewModel;
 
@@ -21,6 +22,17 @@ public sealed partial class SettingsPage : Page
     {
         InitializeComponent();
         NavigationCacheMode = NavigationCacheMode.Enabled;
+        AppUpdateFeedback.RegisterPropertyChangedCallback(InfoBar.IsOpenProperty, (_, _) =>
+        {
+            _appUpdateFeedbackTimer.Stop();
+            if (AppUpdateFeedback.IsOpen) _appUpdateFeedbackTimer.Start();
+        });
+        _appUpdateFeedbackTimer.Tick += (_, _) =>
+        {
+            _appUpdateFeedbackTimer.Stop();
+            AppUpdateFeedback.IsOpen = false;
+        };
+        Unloaded += (_, _) => _appUpdateFeedbackTimer.Stop();
         MaintenanceFeedback.RegisterPropertyChangedCallback(InfoBar.IsOpenProperty, (_, _) =>
         {
             _maintenanceFeedbackTimer.Stop();
@@ -36,6 +48,7 @@ public sealed partial class SettingsPage : Page
         {
             _loaded = true;
             if (MaintenanceFeedback.IsOpen) _maintenanceFeedbackTimer.Start();
+            if (AppUpdateFeedback.IsOpen) _appUpdateFeedbackTimer.Start();
             ScrollPendingSection();
         };
     }

@@ -80,7 +80,7 @@
                         <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE774;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
                     </controls:SettingsCard>
                     <TextBlock Text="Maintenance" Style="{StaticResource SettingsSectionHeaderStyle}" />
-                    <controls:SettingsCard Header="Cloudfluent One updates" Description="{x:Bind ViewModel.AppUpdateStatus, Mode=OneWay}">
+                    <controls:SettingsCard Header="Cloudfluent One updates" Description="{x:Bind ViewModel.AppUpdateDescription, Mode=OneWay}">
                         <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="Sync" /></controls:SettingsCard.HeaderIcon>
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.AppUpdateChecking, Mode=OneWay}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.AppUpdateChecking), Mode=OneWay}" AutomationProperties.Name="Checking Cloudfluent One updates" />
@@ -88,6 +88,10 @@
                             <HyperlinkButton Content="Releases" NavigateUri="https://github.com/CloudfluentOne/CloudfluentOne/releases" AutomationProperties.AutomationId="AppReleases" />
                         </StackPanel>
                     </controls:SettingsCard>
+                    <InfoBar x:Name="AppUpdateFeedback" IsOpen="{x:Bind ViewModel.AppUpdateFeedbackOpen, Mode=TwoWay}" IsClosable="True"
+                        Message="{x:Bind ViewModel.AppUpdateStatus, Mode=OneWay}"
+                        Severity="{x:Bind ui:MainPage.MaintenanceSeverity(ViewModel.AppUpdateFeedbackTone), Mode=OneWay}"
+                        AutomationProperties.AutomationId="AppUpdateFeedback" AutomationProperties.LiveSetting="Polite" />
                     <controls:SettingsExpander Header="Cloudflare WARP" Description="Manage the client that provides your WARP connection"
                         AutomationProperties.Name="Cloudflare WARP maintenance" AutomationProperties.AutomationId="WarpMaintenanceExpander">
                         <controls:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE753;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsExpander.HeaderIcon>

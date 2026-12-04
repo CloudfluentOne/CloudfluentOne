@@ -9,8 +9,13 @@ namespace CloudflareOne_Fluent.ViewModels;
 public partial class MainPageViewModel
 {
     private DateTimeOffset _lastAppUpdateCheck;
-    [ObservableProperty] public partial bool AppUpdateChecking { get; set; }
-    [ObservableProperty] public partial string AppUpdateStatus { get; set; } = "Check GitHub for a newer stable Cloudfluent One release";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(AppUpdateDescription))]
+    public partial bool AppUpdateChecking { get; set; }
+    [ObservableProperty]
+    public partial string AppUpdateStatus { get; set; } = "Check GitHub for a newer stable Cloudfluent One release";
+    [ObservableProperty] public partial bool AppUpdateFeedbackOpen { get; set; }
+    [ObservableProperty] public partial int AppUpdateFeedbackTone { get; set; }
+    public string AppUpdateDescription => AppUpdateChecking ? "Checking for updates…" : "Check GitHub for a newer stable Cloudfluent One release";
     private AppRelease? _appRelease;
     private Version? _dismissedAppRelease;
     [ObservableProperty] public partial bool AppUpdateInfoOpen { get; set; }
@@ -22,6 +27,8 @@ public partial class MainPageViewModel
         if (!IsMainWindowVisible || !AppUpdateService.IsConfigured || AppUpdateChecking
             || (!manual && DateTimeOffset.UtcNow - _lastAppUpdateCheck < TimeSpan.FromHours(6))) return;
         AppUpdateChecking = true;
+        if (manual) AppUpdateFeedbackOpen = false;
+        AppUpdateFeedbackTone = 0;
         AppUpdateStatus = "Checking for updates…";
         _lastAppUpdateCheck = DateTimeOffset.UtcNow;
         try
@@ -40,6 +47,7 @@ public partial class MainPageViewModel
                 _appRelease = null;
                 AppUpdateInfoOpen = false;
                 AppUpdateStatus = $"You're up to date (version {AppVersion}).";
+                AppUpdateFeedbackTone = 1;
                 return;
             }
             _appRelease = release;
@@ -52,8 +60,13 @@ public partial class MainPageViewModel
         {
             Trace.TraceWarning($"App update check failed: {error.GetType().Name}");
             AppUpdateStatus = "Could not check for updates. Try again later or open GitHub releases.";
+            AppUpdateFeedbackTone = 2;
         }
-        finally { AppUpdateChecking = false; }
+        finally
+        {
+            AppUpdateChecking = false;
+            if (manual && !_lifetime.IsCancellationRequested) AppUpdateFeedbackOpen = true;
+        }
     }
 
     public void DismissAppUpdate()
