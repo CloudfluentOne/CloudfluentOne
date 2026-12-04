@@ -24,7 +24,9 @@ public sealed partial class MetricTile : UserControl
         _lastSample = now;
         _maximum = maximum;
         _history.Add((now, Math.Max(0, sample.Value)));
-        _history.RemoveAll(point => point.Time < now.AddSeconds(-60));
+        var cutoff = now.AddSeconds(-60);
+        while (_history.Count > 1 && _history[1].Time <= cutoff)
+            _history.RemoveAt(0);
         HistoryHost.Visibility = Visibility.Visible;
         AutomationProperties.SetAutomationId(HistoryHost, $"{Label.Replace(" ", "")}HistoryChart");
         AutomationProperties.SetName(HistoryHost, $"{Label} history, last 60 seconds, current value {Value}");
@@ -37,13 +39,24 @@ public sealed partial class MetricTile : UserControl
     {
         var width = HistoryCanvas.ActualWidth;
         var height = HistoryCanvas.ActualHeight;
-        if (_history.Count == 0 || width <= 0 || height <= 0) return;
+        var inset = HistoryLine.StrokeThickness;
+        if (_history.Count == 0 || width <= inset * 2 || height <= inset * 2) return;
         HistoryCanvas.Clip = new RectangleGeometry { Rect = new Rect(0, 0, width, height) };
-        var maximum = _maximum ?? Math.Max(1, _history.Max(point => point.Value) * 1.1);
         var start = _history[^1].Time.AddSeconds(-60);
-        var points = _history.Select(point => new Point(
-            Math.Clamp((point.Time - start).TotalSeconds / 60, 0, 1) * width,
-            (1 - Math.Clamp(point.Value / maximum, 0, 1)) * height)).ToArray();
+        var samples = _history.ToArray();
+        if (samples.Length > 1 && samples[0].Time < start)
+        {
+            var before = samples[0];
+            var after = samples[1];
+            var fraction = (start - before.Time).TotalSeconds / (after.Time - before.Time).TotalSeconds;
+            samples[0] = (start, before.Value + (after.Value - before.Value) * fraction);
+        }
+        var maximum = _maximum ?? Math.Max(1, samples.Max(point => point.Value) * 1.1);
+        var plotWidth = width - inset * 2;
+        var plotHeight = height - inset * 2;
+        var points = samples.Select(point => new Point(
+            inset + Math.Clamp((point.Time - start).TotalSeconds / 60, 0, 1) * plotWidth,
+            inset + (1 - Math.Clamp(point.Value / maximum, 0, 1)) * plotHeight)).ToArray();
         var line = new PathFigure { StartPoint = points[0], IsFilled = false };
         var segment = new PolyLineSegment();
         foreach (var point in points.Skip(1)) segment.Points.Add(point);
@@ -52,10 +65,11 @@ public sealed partial class MetricTile : UserControl
         geometry.Figures.Add(line);
         HistoryLine.Data = geometry;
 
-        var area = new PathFigure { StartPoint = new Point(points[0].X, height), IsClosed = true };
+        var baseline = height - inset;
+        var area = new PathFigure { StartPoint = new Point(points[0].X, baseline), IsClosed = true };
         var areaSegment = new PolyLineSegment();
         foreach (var point in points) areaSegment.Points.Add(point);
-        areaSegment.Points.Add(new Point(points[^1].X, height));
+        areaSegment.Points.Add(new Point(points[^1].X, baseline));
         area.Segments.Add(areaSegment);
         var fill = new PathGeometry();
         fill.Figures.Add(area);
