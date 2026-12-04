@@ -53,7 +53,9 @@ Found a bug or have an idea? Open an [issue or feature request](https://github.c
 
 ## UI Overview
 
-![Cloudfluent One Home page in dark mode](.github/assets/home.png)
+Home, Connectivity, Diagnostics, and Settings, shown in dark mode on the left and light mode on the right.
+
+![Cloudfluent One UI overview: Home, Connectivity, Diagnostics, and Settings in dark and light mode](.github/assets/ui-overview.png)
 
 ## Third-party repositories and libraries used in this project
 
