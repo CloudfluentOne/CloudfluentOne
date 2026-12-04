@@ -42,7 +42,7 @@ Found a bug or have an idea? Open an [issue or feature request](https://github.c
 - Personal registration, WARP+ license management, account devices, and organization network controls where permitted by policy.
 - Windows notifications, light and dark themes, optional startup, and close-to-tray behavior.
 - Install, update, or uninstall the official WARP client through its maintenance settings.
-- 
+
 ## Requirements
 
 - Windows 10 version 1809 or later. Windows 11 is recommended
