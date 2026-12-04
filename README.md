@@ -42,9 +42,7 @@ Found a bug or have an idea? Open an [issue or feature request](https://github.c
 - Personal registration, WARP+ license management, account devices, and organization network controls where permitted by policy.
 - Windows notifications, light and dark themes, optional startup, and close-to-tray behavior.
 - Install, update, or uninstall the official WARP client through its maintenance settings.
-
-Closing or quitting Cloudfluent One leaves the WARP connection running. Use **Disconnect** when you want to stop the connection.
-
+- 
 ## Requirements
 
 - Windows 10 version 1809 or later. Windows 11 is recommended
@@ -73,7 +71,7 @@ Main frameworks and libraries:
 
 Third-party packages and SDK components retain their own licenses. See the application's [third-party notices](CloudflareOne.Fluent/Assets/ThirdPartyNotices.txt) for additional information.
 
-**Disclaimer:** Cloudfluent One is an unofficial, fully open-source app. It is not affiliated with, endorsed by, or associated with [**Cloudflare**](https://www.cloudflare.com/). Cloudflare and related product names belong to their respective owners. Contributions from the community are welcomed through issues, feature suggestions, and pull requests.
+**Disclaimer:** Cloudfluent One is an unofficial, fully open-source app. It is not affiliated with, endorsed by, or associated with [**Cloudflare**](https://www.cloudflare.com/). Cloudflare and related product names belong to their respective owners. Any contributions are welcomed!
 
 ## Privacy
 
