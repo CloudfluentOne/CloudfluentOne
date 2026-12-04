@@ -39,6 +39,7 @@ public partial class MainPageViewModel
                 _appRelease = null;
                 AppUpdateInfoOpen = false;
                 AppUpdateStatus = "No stable releases have been published yet.";
+                AppUpdateFeedbackTone = 1;
                 return;
             }
             if (!System.Version.TryParse(AppVersion, out var installed)) throw new FormatException("The installed app version could not be read.");
@@ -46,7 +47,7 @@ public partial class MainPageViewModel
             {
                 _appRelease = null;
                 AppUpdateInfoOpen = false;
-                AppUpdateStatus = $"You're up to date (version {AppVersion}).";
+                AppUpdateStatus = $"You have the latest stable release ({release.Version}) or newer.";
                 AppUpdateFeedbackTone = 1;
                 return;
             }
