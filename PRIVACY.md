@@ -24,6 +24,8 @@ The app reads information needed to display its pages and carry out your actions
 
 Live readings and profile information are held in app memory for display. Cloudfluent One does not create its own persistent account or DNS-query database. Cloudflare's service independently stores its registration, configuration, and logs.
 
+The portable ZIP uses a separate per-user Windows app-data store (`GID/CloudfluentOne`), including local registry-backed preferences. Its settings are not stored beside the executable or copied into exported ZIPs. The portable startup toggle is unavailable; you can manage a startup shortcut yourself through Windows.
+
 ## Network connections and external services
 
 - **WARP and account actions:** The installed Cloudflare tools and service handle registration, authentication, DNS resolution, and tunneling. Their network activity depends on your selected mode and any organization policy. See Cloudflare's [Application Privacy Policy](https://www.cloudflare.com/application/privacypolicy/) and [Privacy Policy](https://www.cloudflare.com/privacypolicy/).

@@ -6,7 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.DataTransfer;
-using Windows.Storage;
+using Microsoft.Windows.Storage;
 
 namespace CloudflareOne_Fluent.ViewModels;
 
@@ -19,7 +19,7 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
     private readonly SystemDiagnosticsReader _systemReader = new();
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly CancellationTokenSource _lifetime = new();
-    private readonly ApplicationDataContainer _preferences = ApplicationData.Current.LocalSettings;
+    private readonly ApplicationDataContainer _preferences = AppEnvironment.Data.LocalSettings;
     private WarpSnapshot? _snapshot;
     private StartupTask? _startupTask;
     private string _statusKey = "";
@@ -122,7 +122,7 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
     public bool PolicyVisible => PolicyMessage.Length > 0;
     public string StartupAction => StartupEnabled ? "Disable startup" : "Enable startup";
     public string Version => File.Exists(CliPath) ? System.Diagnostics.FileVersionInfo.GetVersionInfo(CliPath).ProductVersion ?? "Unknown" : "Not installed";
-    public string AppVersion => $"{Package.Current.Id.Version.Major}.{Package.Current.Id.Version.Minor}.{Package.Current.Id.Version.Build}.{Package.Current.Id.Version.Revision}";
+    public string AppVersion => AppEnvironment.Version;
     public string DnsProtocol => _snapshot?.Settings.Mode switch
     {
         "warp+doh" or "doh" => "DNS over HTTPS",
@@ -139,9 +139,9 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
     public MainPageViewModel()
     {
         _client = new WarpClient(new WarpCommandRunner(CliPath));
-        CloseToTray = _preferences.Values["CloseToTray"] as bool? ?? true;
-        DisconnectOnQuit = _preferences.Values["DisconnectOnQuit"] as bool? ?? false;
-        ThemeIndex = _preferences.Values["Theme"] as int? ?? 0;
+        CloseToTray = AppEnvironment.ReadSetting("CloseToTray") as bool? ?? true;
+        DisconnectOnQuit = AppEnvironment.ReadSetting("DisconnectOnQuit") as bool? ?? false;
+        ThemeIndex = AppEnvironment.ReadSetting("Theme") as int? ?? 0;
         PropertyChanged += OnStateChanged;
     }
 
@@ -539,6 +539,12 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
 
     public async Task ReadStartupAsync()
     {
+        if (AppEnvironment.IsPortable)
+        {
+            StartupAvailable = false;
+            StartupStatus = "Install the MSIX version to manage startup through Windows. You can also add a shortcut to this portable app to your Startup folder.";
+            return;
+        }
         try { _startupTask = await StartupTask.GetAsync("CloudflareOneFluentStartup"); UpdateStartupState(); }
         catch (Exception exception) { StartupAvailable = false; StartupStatus = $"Startup unavailable: {exception.Message}"; }
     }

@@ -30,6 +30,17 @@ try {
         if (-not $certificate.HasPrivateKey -or $certificate.NotBefore -gt (Get-Date) -or $certificate.NotAfter -le (Get-Date)) { throw 'The signing certificate is not valid or has no private key. Restore the original signing key; do not replace it for an existing release.' }
         if ($certificate.Subject -ne $manifest.Package.Identity.Publisher) { throw 'The certificate subject must match the package publisher.' }
     }
+    $portableArchives = @()
+    foreach ($arch in $Architecture) {
+        $portableRoot = Join-Path $PSScriptRoot ".build\portable\$arch\$([guid]::NewGuid().ToString('N'))"
+        $platform = if ($arch -eq 'arm64') { 'ARM64' } else { 'x64' }
+        & $DotNetPath publish 'CloudflareOne.Fluent\CloudflareOne.Fluent.csproj' -c Release -r "win-$arch" "-p:Platform=$platform" -p:WindowsPackageType=None -p:SelfContained=true -p:WindowsAppSDKSelfContained=true -p:GenerateAppxPackageOnBuild=false -p:DebugSymbols=false -p:DebugType=None -p:CopyOutputSymbolsToPublishDirectory=false -o $portableRoot -v:minimal
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $portableRoot 'CloudflareOne.Fluent.exe'))) { throw "Portable $arch publish failed." }
+        Copy-Item -LiteralPath 'README.md','PRIVACY.md','LICENSE' -Destination $portableRoot
+        $portableArchive = Join-Path $PSScriptRoot ".build\release\CloudfluentOne-win-$arch-portable.zip"
+        Compress-Archive -Path (Join-Path $portableRoot '*') -DestinationPath $portableArchive -CompressionLevel Optimal -Force
+        $portableArchives += $portableArchive
+    }
     $extension = if ($Architecture.Count -gt 1) { '.msixbundle' } else { '.msix' }
     $output = Join-Path $PSScriptRoot ".build\release\CloudfluentOne$extension"
     $arguments = @('package','CloudflareOne.Fluent\CloudflareOne.Fluent.csproj','-c','Release','--no-sign','-p','PublishAot=true','-p','SelfContained=true','-p','GenerateAppxPackageOnBuild=false','--output',$output)
@@ -128,6 +139,10 @@ public static class CloudfluentPackageTrust
         $certificateHash = Get-FileHash -LiteralPath '.build\release\CloudfluentOne-SelfSigned.cer' -Algorithm SHA256
         "$($certificateHash.Hash)  CloudfluentOne-SelfSigned.cer" | Add-Content -LiteralPath '.build\release\SHA256SUMS.txt' -Encoding ascii
     }
+    foreach ($portableArchive in $portableArchives) {
+        $portableHash = Get-FileHash -LiteralPath $portableArchive -Algorithm SHA256
+        "$($portableHash.Hash)  $([IO.Path]::GetFileName($portableArchive))" | Add-Content -LiteralPath '.build\release\SHA256SUMS.txt' -Encoding ascii
+    }
     if ($AppInstallerUri -or $PackageUri) {
         if (-not $AppInstallerUri -or -not $PackageUri -or $AppInstallerUri.Scheme -ne 'https' -or $PackageUri.Scheme -ne 'https') { throw 'Provide HTTPS URLs for both AppInstallerUri and PackageUri.' }
         [xml]$manifest = Get-Content 'CloudflareOne.Fluent\Package.appxmanifest' -Raw
@@ -149,7 +164,7 @@ public static class CloudfluentPackageTrust
         [void]$root.AppendChild($updates)
         $installer.Save((Join-Path $PSScriptRoot '.build\release\CloudfluentOne.appinstaller'))
     }
-    [ordered]@{path=$output;architectures=$Architecture;nativeAot=$true;signed=[bool]$CertificateThumbprint;selfSigned=[bool]$SelfSigned;certificateThumbprint=$CertificateThumbprint;sha256=$hash.Hash} |
+    [ordered]@{path=$output;portableArchives=$portableArchives;architectures=$Architecture;nativeAot=$true;signed=[bool]$CertificateThumbprint;selfSigned=[bool]$SelfSigned;certificateThumbprint=$CertificateThumbprint;sha256=$hash.Hash} |
         ConvertTo-Json | Set-Content -LiteralPath '.build\release\package-result.json' -Encoding utf8
     Write-Host "Created $output"
     if (-not $CertificateThumbprint) { Write-Host 'Unsigned package: provide the chosen publisher signing certificate before distribution.' }

@@ -1,7 +1,6 @@
 using CloudflareOne.Core;
 using CloudflareOne_Fluent.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Windows.Storage;
 
 namespace CloudflareOne_Fluent.ViewModels;
 
@@ -77,7 +76,7 @@ public partial class MainPageViewModel
             return;
         }
         MaintenanceStatus = $"Downloading version {release.Version}. Windows Installer will open when it is ready.";
-        var result = await WarpMaintenance.InstallAsync(release, ApplicationData.Current.TemporaryFolder.Path, _lifetime.Token);
+        var result = await WarpMaintenance.InstallAsync(release, AppEnvironment.Data.TemporaryPath, _lifetime.Token);
         ReadMaintenanceState();
         MaintenanceStatus = InstallerResult(result);
         MaintenanceFeedbackTone = result == 0 ? 1 : result == 3010 ? 3 : 0;

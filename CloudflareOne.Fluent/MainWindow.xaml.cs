@@ -12,7 +12,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.Windows.System.Power;
 using Windows.Graphics;
 using Windows.Networking.Connectivity;
-using Windows.Storage;
+using Microsoft.Windows.Storage;
 using Windows.UI.ViewManagement;
 
 namespace CloudflareOne_Fluent;
@@ -30,7 +30,7 @@ public sealed partial class MainWindow : Window
     private string _trayIconAsset = "TrayIconConnecting.ico";
     private bool _quitting;
     private TrayFlyoutWindow? _trayFlyout;
-    private readonly ApplicationDataContainer _windowPreferences = ApplicationData.Current.LocalSettings;
+    private readonly ApplicationDataContainer _windowPreferences = AppEnvironment.Data.LocalSettings;
     public MainPageViewModel ViewModel => App.ViewModel;
     public IRelayCommand ShowWindowCommand { get; }
     public IRelayCommand ToggleTrayFlyoutCommand { get; }
@@ -57,13 +57,13 @@ public sealed partial class MainWindow : Window
             presenter.PreferredMinimumWidth = (int)(640 * scale);
             presenter.PreferredMinimumHeight = (int)(500 * scale);
         }
-        var width = Math.Min((int)(Math.Max(640, _windowPreferences.Values["WindowWidthDips"] as double? ?? 1120) * scale), workArea.Width - 32);
-        var height = Math.Min((int)(Math.Max(500, _windowPreferences.Values["WindowHeightDips"] as double? ?? 720) * scale), workArea.Height - 32);
-        var left = _windowPreferences.Values["WindowLeft"] as int? ?? workArea.X + (workArea.Width - width) / 2;
-        var top = _windowPreferences.Values["WindowTop"] as int? ?? workArea.Y + (workArea.Height - height) / 2;
+        var width = Math.Min((int)(Math.Max(640, AppEnvironment.ReadSetting("WindowWidthDips") as double? ?? 1120) * scale), workArea.Width - 32);
+        var height = Math.Min((int)(Math.Max(500, AppEnvironment.ReadSetting("WindowHeightDips") as double? ?? 720) * scale), workArea.Height - 32);
+        var left = AppEnvironment.ReadSetting("WindowLeft") as int? ?? workArea.X + (workArea.Width - width) / 2;
+        var top = AppEnvironment.ReadSetting("WindowTop") as int? ?? workArea.Y + (workArea.Height - height) / 2;
         AppWindow.MoveAndResize(new RectInt32(Math.Clamp(left, workArea.X, Math.Max(workArea.X, workArea.X + workArea.Width - width)),
             Math.Clamp(top, workArea.Y, Math.Max(workArea.Y, workArea.Y + workArea.Height - height)), width, height));
-        if (_windowPreferences.Values["WindowMaximized"] is true && AppWindow.Presenter is OverlappedPresenter savedPresenter) savedPresenter.Maximize();
+        if (AppEnvironment.ReadSetting("WindowMaximized") is true && AppWindow.Presenter is OverlappedPresenter savedPresenter) savedPresenter.Maximize();
         AppWindow.Changed += (_, args) =>
         {
             if (!args.DidSizeChange && !args.DidPositionChange && !args.DidPresenterChange) return;
