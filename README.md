@@ -20,9 +20,9 @@
   <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/badge/Status-In%20development-blue?style=flat-square" alt="Status: In development"></a>
 </div>
 
-<p align="center">Give the project a star 🌟 if you find it useful. Watch the repository to receive release updates.</p>
+<p align="center">GDon't forget to give a star 🌟 to get notified about updates!</p>
 
-Cloudfluent One is an unofficial native Windows 11 interface for the installed Cloudflare WARP service. Manage your connection, network settings, account, and diagnostics from a Windows application built with WinUI 3, the Windows App SDK, and C#. The app publishes as Native AOT for x64.
+Cloudfluent One is a native WinUI 3 client for Cloudflare One on Windows, built with C# and published with Native AOT for a fast and lightweight experience.
 
 ## How Can I Download It?
 
@@ -47,45 +47,13 @@ Closing or quitting Cloudfluent One leaves the WARP connection running. Use **Di
 
 ## Requirements
 
-- Windows 11 on an x64 PC.
+- Windows 10 version 1809 or later. Windows 11 is recommended
 - The official Cloudflare WARP client, including its service and command-line tools, installed separately.
 - Administrator permission for WARP installation, updates, removal, and service restarts.
-
-Published Native AOT builds do not require a separate .NET runtime installation.
 
 ## UI Overview
 
 ![Cloudfluent One Home page in dark mode](.github/assets/home.png)
-
-Home provides connection status and mode selection. Connectivity shows tunnel details, Diagnostics provides troubleshooting information, Profile manages registration, and Settings contains application preferences and WARP maintenance.
-
-DNS query logging is optional. Cloudflare may retain its own local DNS log files.
-
-## Building from source
-
-Requires the .NET 10 SDK, MSVC C++ x64 build tools, and Windows SDK build tools. Install WinApp CLI 0.7 or newer for local activation and MSIX packaging. Developer Mode is required for local development package registration.
-
-Build the native x64 application:
-
-```powershell
-.\Build.ps1
-```
-
-Build and launch with package identity:
-
-```powershell
-.\Build.ps1 -Run
-```
-
-Create an MSIX package:
-
-```powershell
-.\Package.ps1
-```
-
-The application project is in `CloudflareOne.Fluent/`, and its service integration library is in `CloudflareOne.Core/`. Output is written under `.build/`. Distribution packages require a suitable signing certificate.
-
-App update detection is inactive until a real release feed is configured. Organization workflows need further acceptance testing with a managed account; the WARP service enforces organization policies.
 
 ## Third-party repositories and libraries used in this project
 
