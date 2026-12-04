@@ -29,7 +29,7 @@ Cloudfluent One is a native WinUI 3 client for Cloudflare One on Windows, built 
 
 Don't forget to raise an [issue or feedback](https://github.com/CloudfluentOne/CloudfluentOne/issues/new) if you have any!
 
-Virus Total Check: [Checking]()
+Virus Total Check: [Virus Total](https://www.virustotal.com/gui/file/10ad39056d01307d859c509406d35c3a4021f04aaae4c0d49405eaf12564b283?nocache=1)
 
 ## Features
 
@@ -49,12 +49,6 @@ Virus Total Check: [Checking]()
 - Windows 11 version 21H2 or later, on x64.
 - The official Cloudflare WARP client, including its service and command-line tools, installed separately.
 - Administrator permission for WARP installation, updates, removal, and service restarts.
-
-## Building from source
-
-Install the .NET 10 SDK, WinApp CLI 0.8 or later, and the Visual Studio C++ tools required for x64 Native AOT. Run `./Build.ps1` to build the app, or `./Package.ps1` to create an unsigned MSIX and a portable ZIP.
-
-Maintainers with the original release certificate and private key in their Windows Personal certificate store can run `./Package.ps1 -SelfSigned`. This creates the signed MSIX, its public `.cer`, the portable ZIP, and `SHA256SUMS.txt` under `.build/release`. The script pins the original certificate and fails if its private key is missing or expired; it does not generate a replacement or install a trusted certificate. Private signing backups and build output must remain outside Git.
 
 ## UI Overview
 
