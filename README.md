@@ -28,6 +28,16 @@ Cloudfluent One is a native WinUI 3 client for Cloudflare One on Windows, built 
 > Cloudfluent One is in early development. Packaged releases have not been published yet.
 > Check the [Release Page](https://github.com/CloudfluentOne/CloudfluentOne/releases) for future downloads. When a release is available, expand **Assets** to find its packages. For now, follow [Building from source](#building-from-source).
 
+### Installing the self-signed MSIX
+
+The first releases use a self-signed `CN=CloudfluentOne` certificate. Download `CloudfluentOne.msix`, `CloudfluentOne-SelfSigned.cer`, and `SHA256SUMS.txt` from the same official release.
+
+1. Compare the downloaded files with `SHA256SUMS.txt` using PowerShell's `Get-FileHash -Algorithm SHA256`.
+2. Open the `.cer` file, choose **Install Certificate**, select **Local Machine**, and place it in **Trusted People**. Windows requests administrator permission.
+3. Open the `.msix` file to install Cloudfluent One.
+
+The public certificate's SHA-256 fingerprint is `405640493A42D267EBADBA2524EB9EC9AF52DF897E909AF59AFF2A30A3AA9BB4`. Only trust the certificate from the official repository's release. The private signing key is never distributed.
+
 Found a bug or have an idea? Open an [issue or feature request](https://github.com/CloudfluentOne/CloudfluentOne/issues/new).
 
 ## Features
@@ -45,9 +55,15 @@ Found a bug or have an idea? Open an [issue or feature request](https://github.c
 
 ## Requirements
 
-- Windows 10 version 1809 or later. Windows 11 is recommended
+- Windows 11 version 21H2 or later, on x64.
 - The official Cloudflare WARP client, including its service and command-line tools, installed separately.
 - Administrator permission for WARP installation, updates, removal, and service restarts.
+
+## Building from source
+
+Install the .NET 10 SDK, WinApp CLI 0.8 or later, and the Visual Studio C++ tools required for x64 Native AOT. Run `./Build.ps1` to build the app, or `./Package.ps1` to create an unsigned MSIX.
+
+Maintainers with the original release certificate and private key in their Windows Personal certificate store can run `./Package.ps1 -SelfSigned`. This creates the signed MSIX, its public `.cer`, and `SHA256SUMS.txt` under `.build/release`. The script pins the original certificate and fails if its private key is missing or expired; it does not generate a replacement or install a trusted certificate. Private signing backups and build output must remain outside Git.
 
 ## UI Overview
 

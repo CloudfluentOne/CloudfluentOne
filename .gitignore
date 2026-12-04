@@ -50,4 +50,5 @@ artifacts/
 *.p12
 *.pem
 *.key
+certificate-password.clixml
 *.pubxml.user
