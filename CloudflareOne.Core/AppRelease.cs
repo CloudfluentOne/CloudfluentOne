@@ -6,6 +6,30 @@ public sealed record AppRelease(Version Version, Uri ReleaseUri)
 {
     public bool IsNewerThan(Version installed) => Version > Normalize(installed);
 
+    public static AppRelease ParseGitHub(JsonElement json)
+    {
+        if (json.ValueKind != JsonValueKind.Object
+            || !json.TryGetProperty("draft", out var draft) || draft.ValueKind != JsonValueKind.False
+            || !json.TryGetProperty("prerelease", out var prerelease) || prerelease.ValueKind != JsonValueKind.False
+            || !json.TryGetProperty("tag_name", out var tag) || tag.ValueKind != JsonValueKind.String
+            || !json.TryGetProperty("html_url", out var url) || url.ValueKind != JsonValueKind.String)
+            throw new FormatException("GitHub did not return a stable app release.");
+        using var data = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(data))
+        {
+            writer.WriteStartObject();
+            writer.WriteString("version", tag.GetString());
+            writer.WriteString("releaseUrl", url.GetString());
+            writer.WriteEndObject();
+        }
+        using var mapped = JsonDocument.Parse(data.ToArray());
+        var release = Parse(mapped.RootElement, new Uri("https://github.com/CloudfluentOne/CloudfluentOne"));
+        if (!release.ReleaseUri.AbsolutePath.StartsWith("/CloudfluentOne/CloudfluentOne/releases/tag/", StringComparison.Ordinal)
+            || release.ReleaseUri.Query.Length > 0)
+            throw new FormatException("The update page must belong to Cloudfluent One's GitHub releases.");
+        return release;
+    }
+
     public static AppRelease Parse(JsonElement json, Uri feedUri)
     {
         ValidateUri(feedUri);

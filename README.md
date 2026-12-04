@@ -42,6 +42,8 @@ Found a bug or have an idea? Open an [issue or feature request](https://github.c
 - Personal registration, WARP+ license management, account devices, and organization network controls where permitted by policy.
 - Windows notifications, light and dark themes, optional startup, and close-to-tray behavior.
 - Install, update, or uninstall the official WARP client through its maintenance settings.
+- Optional disconnect-on-quit behavior. Closing to the tray keeps WARP running; fully quitting disconnects only when this setting is enabled.
+- Check GitHub for stable Cloudfluent One updates from Settings, with automatic checks when Home opens at most once every six hours per session.
 
 ## Requirements
 

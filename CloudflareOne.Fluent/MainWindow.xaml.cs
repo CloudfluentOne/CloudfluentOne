@@ -120,8 +120,8 @@ public sealed partial class MainWindow : Window
         };
         AppWindow.Closing += (_, args) =>
         {
-            if (_quitting) return;
             args.Cancel = true;
+            if (_quitting) return;
             if (ViewModel.CloseToTray && TrayIcon.IsCreated)
             {
                 AppWindow.Hide();
@@ -336,7 +336,7 @@ public sealed partial class MainWindow : Window
         _environmentRefreshTimer.Stop();
         _pauseTimer.Stop();
         await ViewModel.StopDnsLoggingAsync();
-        if (ViewModel.DnsLogging)
+        if (ViewModel.DnsLogging || !await ViewModel.DisconnectForQuitAsync())
         {
             _quitting = false;
             _timer.Start();

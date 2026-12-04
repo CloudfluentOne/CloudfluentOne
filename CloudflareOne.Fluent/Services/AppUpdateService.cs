@@ -6,9 +6,8 @@ namespace CloudflareOne_Fluent.Services;
 
 internal static class AppUpdateService
 {
-    // Placeholder requested until the project's release feed is published.
-    internal static Uri FeedUri { get; } = new("https://example.com/cloudfluent-one/releases/latest.json");
-    internal static bool IsConfigured => FeedUri.Host != "example.com";
+    internal static Uri FeedUri { get; } = new("https://api.github.com/repos/CloudfluentOne/CloudfluentOne/releases/latest");
+    internal static bool IsConfigured => true;
 
     internal static async Task<AppRelease?> CheckLatestAsync(CancellationToken token)
     {
@@ -16,7 +15,9 @@ internal static class AppUpdateService
         using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(15) };
         using var request = new HttpRequestMessage(HttpMethod.Get, FeedUri);
         request.Headers.Accept.ParseAdd("application/json");
+        request.Headers.UserAgent.ParseAdd("CloudfluentOne/1.0");
         using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token);
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound) return null;
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength is > 65536) throw new InvalidDataException("The app update feed is too large.");
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -32,6 +33,6 @@ internal static class AppUpdateService
         }
         data.Position = 0;
         using var json = await JsonDocument.ParseAsync(data, new JsonDocumentOptions { MaxDepth = 8 }, deadline.Token);
-        return AppRelease.Parse(json.RootElement, FeedUri);
+        return AppRelease.ParseGitHub(json.RootElement);
     }
 }

@@ -11,6 +11,7 @@ namespace CloudflareOne_Fluent.Views;
 
 public sealed partial class SettingsPage : Page
 {
+    private async void CheckAppUpdates_Click(object sender, RoutedEventArgs args) => await ViewModel.CheckAppUpdatesAsync(manual: true);
     private bool _loaded;
     private readonly DispatcherTimer _maintenanceFeedbackTimer = new() { Interval = TimeSpan.FromSeconds(5) };
     private string? _pendingSection;

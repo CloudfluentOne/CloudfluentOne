@@ -16,7 +16,7 @@ The app reads information needed to display its pages and carry out your actions
 
 | Information | How it is used |
 | --- | --- |
-| Theme, close-to-tray preference, window size, position, and maximized state | Saved through Windows app settings to restore your preferences. Windows manages startup permissions separately. |
+| Theme, close-to-tray and disconnect-on-quit preferences, window size, position, and maximized state | Saved through Windows app settings to restore your preferences. Windows manages startup permissions separately. |
 | WARP status, settings, registration, account devices, and license information | Read through the installed Cloudflare tools for connection controls and profile management. Sensitive values you enter are passed to those tools for the requested action. |
 | Network names, addresses, gateways, DNS servers, tunnel details, and connection metrics | Used for connectivity information and diagnostics. |
 | CPU, memory, battery, disk, and running-process resource usage | Read from Windows for device diagnostics. This can include process names. |
@@ -28,7 +28,7 @@ Live readings and profile information are held in app memory for display. Cloudf
 
 - **WARP and account actions:** The installed Cloudflare tools and service handle registration, authentication, DNS resolution, and tunneling. Their network activity depends on your selected mode and any organization policy. See Cloudflare's [Application Privacy Policy](https://www.cloudflare.com/application/privacypolicy/) and [Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 - **WARP maintenance:** Selecting Check for updates contacts Cloudflare's official download service. Installation or updating downloads the selected installer from Cloudflare. Windows handles installer execution and certificate checks. Destinations can receive the request's IP address and normal network metadata.
-- **App update checks:** The included Cloudfluent One release checker is currently inactive because its feed is a placeholder. It does not request that placeholder feed. If a real feed is configured in a later build, the existing checker fetches release metadata when Home opens, at most once every six hours during that app session. Its request does not include your profile, license key, diagnostic report, or DNS log.
+- **App update checks:** The app requests the latest stable release from the CloudfluentOne/CloudfluentOne repository through GitHub's public API. Checks run when Home opens, at most once every six hours per app session, or when you select Check for updates in Settings. GitHub receives your IP address, a Cloudfluent One user-agent, and normal request metadata. The request uses no GitHub account credentials and does not include your profile, license key, diagnostic report, or DNS log.
 - **Network sign-in:** The captive portal action opens Microsoft's HTTP connectivity redirect in your browser and may temporarily disconnect WARP. Your browser and the network's sign-in provider handle the resulting pages.
 - **Diagnostic tools:** Tools such as speed comparisons can generate test traffic through Cloudflare's installed software. Full diagnostic collection uses the installed `warp-diag` tool.
 - **External links:** Help, release notes, dependencies, and feedback links open websites in your browser. Some development-build links are placeholders. Those websites and your browser apply their own privacy settings and policies.

@@ -105,6 +105,7 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
     [ObservableProperty] public partial bool StartupEnabled { get; set; }
     [ObservableProperty] public partial bool StartupAvailable { get; set; }
     [ObservableProperty] public partial bool CloseToTray { get; set; }
+    [ObservableProperty] public partial bool DisconnectOnQuit { get; set; }
     [ObservableProperty] public partial int ThemeIndex { get; set; }
 
     public bool CanControl => !IsBusy && ServiceAvailable && HasRegistration && _snapshot is not null && !_snapshot.Settings.SwitchLocked && !IsTransitioning;
@@ -139,6 +140,7 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
     {
         _client = new WarpClient(new WarpCommandRunner(CliPath));
         CloseToTray = _preferences.Values["CloseToTray"] as bool? ?? true;
+        DisconnectOnQuit = _preferences.Values["DisconnectOnQuit"] as bool? ?? false;
         ThemeIndex = _preferences.Values["Theme"] as int? ?? 0;
         PropertyChanged += OnStateChanged;
     }
@@ -567,6 +569,34 @@ public partial class MainPageViewModel : ObservableObject, IDisposable
     }
 
     partial void OnCloseToTrayChanged(bool value) => _preferences.Values["CloseToTray"] = value;
+    partial void OnDisconnectOnQuitChanged(bool value) => _preferences.Values["DisconnectOnQuit"] = value;
+
+    public async Task<bool> DisconnectForQuitAsync()
+    {
+        if (!DisconnectOnQuit) return true;
+        var disconnected = false;
+        await RunAsync(async () =>
+        {
+            CancelPause();
+            var status = await _client.ReadStatusAsync(_lifetime.Token);
+            if (status.State.Equals("Disconnected", StringComparison.OrdinalIgnoreCase)) { disconnected = true; return; }
+            var snapshot = await _client.ReadSnapshotAsync(_lifetime.Token, includeTrustedNetworks: false);
+            if (snapshot.Settings.SwitchLocked) throw new InvalidOperationException("Your organization policy does not allow disconnecting WARP. The app will stay open.");
+            await _client.SetConnectedAsync(false, _lifetime.Token);
+            status = await _client.ReadStatusAsync(_lifetime.Token);
+            var deadline = DateTimeOffset.UtcNow.AddSeconds(10);
+            while (!status.State.Equals("Disconnected", StringComparison.OrdinalIgnoreCase) && !status.IsFailure && DateTimeOffset.UtcNow < deadline)
+            {
+                await Task.Delay(250, _lifetime.Token);
+                status = await _client.ReadStatusAsync(_lifetime.Token);
+            }
+            ApplyStatus(status);
+            if (!status.State.Equals("Disconnected", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("WARP has not confirmed disconnection. The app will stay open. Wait, then quit again.");
+            disconnected = true;
+        });
+        return disconnected;
+    }
     partial void OnThemeIndexChanged(int value) => _preferences.Values["Theme"] = value;
 
     [RelayCommand] private void CopyDiagnostics()

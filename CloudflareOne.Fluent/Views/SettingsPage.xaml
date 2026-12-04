@@ -32,6 +32,10 @@
                         <ToggleSwitch IsOn="{x:Bind ViewModel.CloseToTray, Mode=TwoWay}" AutomationProperties.Name="Hide to system tray when closing" AutomationProperties.AutomationId="CloseToTray" />
                     </controls:SettingsCard>
                     <TextBlock x:Name="ConnectionSection" Text="Connection" Style="{StaticResource SettingsSectionHeaderStyle}" />
+                    <controls:SettingsCard Header="Disconnect WARP when quitting" Description="Disconnect before fully exiting Cloudfluent One. Closing to the tray keeps WARP running.">
+                        <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7E8;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
+                        <ToggleSwitch IsOn="{x:Bind ViewModel.DisconnectOnQuit, Mode=TwoWay}" AutomationProperties.Name="Disconnect WARP when quitting" AutomationProperties.AutomationId="DisconnectOnQuit" />
+                    </controls:SettingsCard>
                     <controls:SettingsCard Header="Connection mode" Description="Choose which traffic WARP protects">
                         <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE8AB;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
                         <ComboBox x:Name="SettingsModeSelector" Width="224" ItemsSource="{x:Bind ViewModel.Modes, Mode=OneWay}"
@@ -76,6 +80,14 @@
                         <controls:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE774;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsCard.HeaderIcon>
                     </controls:SettingsCard>
                     <TextBlock Text="Maintenance" Style="{StaticResource SettingsSectionHeaderStyle}" />
+                    <controls:SettingsCard Header="Cloudfluent One updates" Description="{x:Bind ViewModel.AppUpdateStatus, Mode=OneWay}">
+                        <controls:SettingsCard.HeaderIcon><SymbolIcon Symbol="Sync" /></controls:SettingsCard.HeaderIcon>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.AppUpdateChecking, Mode=OneWay}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.AppUpdateChecking), Mode=OneWay}" AutomationProperties.Name="Checking Cloudfluent One updates" />
+                            <Button Content="Check for updates" Click="CheckAppUpdates_Click" IsEnabled="{x:Bind ui:MainPage.IsNotBusy(ViewModel.AppUpdateChecking), Mode=OneWay}" AutomationProperties.AutomationId="CheckAppUpdates" />
+                            <HyperlinkButton Content="Releases" NavigateUri="https://github.com/CloudfluentOne/CloudfluentOne/releases" AutomationProperties.AutomationId="AppReleases" />
+                        </StackPanel>
+                    </controls:SettingsCard>
                     <controls:SettingsExpander Header="Cloudflare WARP" Description="Manage the client that provides your WARP connection"
                         AutomationProperties.Name="Cloudflare WARP maintenance" AutomationProperties.AutomationId="WarpMaintenanceExpander">
                         <controls:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE753;" FontFamily="{ThemeResource SymbolThemeFontFamily}" /></controls:SettingsExpander.HeaderIcon>
