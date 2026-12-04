@@ -313,7 +313,11 @@ public sealed partial class MainWindow : Window
     }
     private void AppTitleBar_PaneToggleRequested(TitleBar sender, object args) => (RootFrame.Content as MainPage)?.TogglePane();
     private void AppTitleBar_BackRequested(TitleBar sender, object args) => (RootFrame.Content as MainPage)?.GoBack();
-    public void UpdateBackButton(bool canGoBack) => AppTitleBar.IsBackButtonVisible = canGoBack;
+    public void UpdateBackButton(bool canGoBack)
+    {
+        AppTitleBar.IsBackButtonVisible = canGoBack;
+        AppTitleBar.IsBackButtonEnabled = canGoBack;
+    }
     public void NavigatePrimary(string tag) => (RootFrame.Content as MainPage)?.SelectPage(tag);
     public void OpenConnectionSettings() => (RootFrame.Content as MainPage)?.DrillIntoSettings("connection");
     public void OpenSettingsSubPage(Type pageType) => (RootFrame.Content as MainPage)?.DrillIntoPage(pageType);

@@ -72,18 +72,18 @@ public sealed partial class MainPage : Page
         var tag = args.IsSettingsSelected
             ? "settings"
             : (args.SelectedItem as NavigationViewItem)?.Tag as string;
-        NavigateContent(tag, args.RecommendedNavigationTransitionInfo, preserveBackStack: false);
+        NavigateContent(tag, args.RecommendedNavigationTransitionInfo);
     }
 
     private void Navigation_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
     {
         if (args.IsSettingsInvoked)
-            NavigateContent("settings", args.RecommendedNavigationTransitionInfo, preserveBackStack: false);
+            NavigateContent("settings", args.RecommendedNavigationTransitionInfo);
         else if (args.InvokedItemContainer is NavigationViewItem { Tag: string tag })
-            NavigateContent(tag, args.RecommendedNavigationTransitionInfo, preserveBackStack: false);
+            NavigateContent(tag, args.RecommendedNavigationTransitionInfo);
     }
 
-    private void NavigateContent(string? tag, NavigationTransitionInfo? transition, bool preserveBackStack, object? parameter = null)
+    private void NavigateContent(string? tag, NavigationTransitionInfo? transition, object? parameter = null)
     {
         var target = tag switch
         {
@@ -93,22 +93,9 @@ public sealed partial class MainPage : Page
             "profile" => typeof(ProfilePage),
             _ => typeof(ConnectionPage)
         };
-        if (ContentFrame.CurrentSourcePageType == target)
-        {
-            if (!preserveBackStack)
-            {
-                ContentFrame.BackStack.Clear();
-                (App.Window as MainWindow)?.UpdateBackButton(false);
-            }
-            return;
-        }
+        if (ContentFrame.CurrentSourcePageType == target) return;
         ContentFrame.Navigate(target, parameter, transition);
         if (tag == "settings") _ = ViewModel.RefreshCommand.ExecuteAsync(null);
-        if (!preserveBackStack)
-        {
-            ContentFrame.BackStack.Clear();
-            (App.Window as MainWindow)?.UpdateBackButton(false);
-        }
     }
 
     private void ContentFrame_Navigated(object sender, NavigationEventArgs e)
@@ -116,9 +103,9 @@ public sealed partial class MainPage : Page
         if (e.NavigationMode == NavigationMode.Back)
         {
             var tag = e.SourcePageType == typeof(NetworkPage) ? "network"
-                : e.SourcePageType == typeof(DiagnosticsPage) ? "diagnostics"
+                : e.SourcePageType == typeof(DiagnosticsPage) || e.SourcePageType == typeof(DnsDiagnosticsPage) ? "diagnostics"
                 : e.SourcePageType == typeof(ConnectionPage) ? "connection"
-                : e.SourcePageType == typeof(ProfilePage) ? "profile"
+                : e.SourcePageType == typeof(ProfilePage) || e.SourcePageType == typeof(OrganizationPage) ? "profile"
                 : "settings";
             _syncingSelection = true;
             try
@@ -153,7 +140,7 @@ public sealed partial class MainPage : Page
         if (FindNavigationItem(tag) is { } item)
         {
             if (Navigation.SelectedItem == item)
-                NavigateContent(tag, null, preserveBackStack: false);
+                NavigateContent(tag, null);
             Navigation.SelectedItem = item;
         }
     }
