@@ -18,33 +18,18 @@
   <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/badge/Status-In%20development-blue?style=flat-square" alt="Status: In development"></a>
 </div>
 
-<p align="center">GDon't forget to give a star 🌟 to get notified about updates!</p>
+<p align="center">Don't forget to give a star 🌟 to get notified about updates!</p>
 
 Cloudfluent One is a native WinUI 3 client for Cloudflare One on Windows, built with C# and published with Native AOT for a fast and lightweight experience.
 
 ## How Can I Download It?
 
 > [!NOTE]
-> Cloudfluent One is in early development. Packaged releases have not been published yet.
-> Check the [Release Page](https://github.com/CloudfluentOne/CloudfluentOne/releases) for future downloads. When a release is available, expand **Assets** to find its packages. For now, follow [Building from source](#building-from-source).
+> Go to the Release Page > Click At the Assets > [Download The Latest Version](https://github.com/CloudfluentOne/CloudfluentOne/releasess/latest) (Recomended) Or [Download Version You Need](https://github.com/CloudfluentOne/CloudfluentOne/releases "Download Versions You Need")
 
-### Installing the self-signed MSIX
+Don't forget to raise an [issue or feedback](https://github.com/CloudfluentOne/CloudfluentOne/issues/new) if you have any!
 
-The first releases use a self-signed `CN=CloudfluentOne` certificate. Download `CloudfluentOne.msix`, `CloudfluentOne-SelfSigned.cer`, and `SHA256SUMS.txt` from the same official release.
-
-1. Compare the downloaded files with `SHA256SUMS.txt` using PowerShell's `Get-FileHash -Algorithm SHA256`.
-2. Open the `.cer` file, choose **Install Certificate**, select **Local Machine**, and place it in **Trusted People**. Windows requests administrator permission.
-3. Open the `.msix` file to install Cloudfluent One.
-
-The public certificate's SHA-256 fingerprint is `405640493A42D267EBADBA2524EB9EC9AF52DF897E909AF59AFF2A30A3AA9BB4`. Only trust the certificate from the official repository's release. The private signing key is never distributed.
-
-### Using the portable ZIP
-
-Download `CloudfluentOne-win-x64-portable.zip` and compare its SHA-256 checksum with `SHA256SUMS.txt`. Extract the entire ZIP into a folder, then open `CloudflareOne.Fluent.exe`. Keep the bundled runtime files beside the executable. The portable build uses Native AOT and needs no MSIX installation or certificate import; the official WARP service is still required for connections.
-
-Portable preferences are stored for your Windows user, separately from the installed MSIX app. They do not travel with the ZIP. The automatic startup toggle requires the MSIX version; portable users can put a shortcut in their Windows Startup folder, optionally with `--tray` to launch in the notification area.
-
-Found a bug or have an idea? Open an [issue or feature request](https://github.com/CloudfluentOne/CloudfluentOne/issues/new).
+Virus Total Check: [Checking]()
 
 ## Features
 
