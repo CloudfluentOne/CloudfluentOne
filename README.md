@@ -10,11 +10,11 @@
 
 <div align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue?style=flat-square" alt="License: GPL v3"></a>
-    <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/github/downloads/CloudfluentOne/CloudfluentOne/total?style=flat-square&logo=github" alt="Total Downloads"></a>
   <a href="https://www.microsoft.com/windows/windows-11"><img src="https://custom-icon-badges.demolab.com/badge/Windows%2011-0078D6?style=flat-square&amp;logo=windows11&amp;logoColor=white" alt="Windows 11"></a>
 </div>
 
 <div align="center">
+  <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/github/downloads/CloudfluentOne/CloudfluentOne/total?style=flat-square&logo=github" alt="Total Downloads"></a>
   <a href="https://github.com/CloudfluentOne/CloudfluentOne/stargazers"><img src="https://img.shields.io/github/stars/CloudfluentOne/CloudfluentOne?style=flat-square&amp;logo=github" alt="GitHub stars"></a>
   <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/github/v/release/CloudfluentOne/CloudfluentOne?style=flat-square&logo=github" alt="Latest Release"></a>
 </div>
