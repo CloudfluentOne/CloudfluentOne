@@ -15,7 +15,7 @@
 
 <div align="center">
   <a href="https://github.com/CloudfluentOne/CloudfluentOne/stargazers"><img src="https://img.shields.io/github/stars/CloudfluentOne/CloudfluentOne?style=flat-square&amp;logo=github" alt="GitHub stars"></a>
-  <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/badge/Status-In%20development-blue?style=flat-square" alt="Status: In development"></a>
+  <a href="https://github.com/CloudfluentOne/CloudfluentOne/releases"><img src="https://img.shields.io/github/v/release/CloudfluentOne/CloudfluentOne?style=flat-square&logo=github" alt="Latest Release"></a>
 </div>
 
 <p align="center">Don't forget to give a star 🌟 to get notified about updates!</p>
