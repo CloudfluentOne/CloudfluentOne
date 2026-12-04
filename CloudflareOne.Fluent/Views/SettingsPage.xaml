@@ -85,7 +85,6 @@
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.AppUpdateChecking, Mode=OneWay}" Visibility="{x:Bind ui:MainPage.BoolToVisibility(ViewModel.AppUpdateChecking), Mode=OneWay}" AutomationProperties.Name="Checking Cloudfluent One updates" />
                             <Button Content="Check for updates" Click="CheckAppUpdates_Click" IsEnabled="{x:Bind ui:MainPage.IsNotBusy(ViewModel.AppUpdateChecking), Mode=OneWay}" AutomationProperties.AutomationId="CheckAppUpdates" />
-                            <HyperlinkButton Content="Releases" NavigateUri="https://github.com/CloudfluentOne/CloudfluentOne/releases" AutomationProperties.AutomationId="AppReleases" />
                         </StackPanel>
                     </controls:SettingsCard>
                     <InfoBar x:Name="AppUpdateFeedback" IsOpen="{x:Bind ViewModel.AppUpdateFeedbackOpen, Mode=TwoWay}" IsClosable="True"
