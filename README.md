@@ -85,4 +85,4 @@ Copyright © 2026 GID &amp; Contributors. Under GNU GPL v3.0 License. All rights
 
 Cloudfluent One is free software licensed under the **GNU General Public License v3.0** (`GPL-3.0-only`). See [LICENSE](LICENSE) for the full text.
 
-[![GNU GPL v3.0](https://img.shields.io/badge/GNU%20GPL-v3.0-blue?style=for-the-badge)](LICENSE)
+![GPL-v3](https://www.gnu.org/graphics/gplv3-127x51.png)
